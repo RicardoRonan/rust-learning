@@ -69,7 +69,7 @@ fn print_boxed(item: &dyn Summary) {
 }
 ```
 
-`&dyn Summary` is a fat pointer: the data address and a vtable address. The trait must be object-safe: methods are not themselves generic, and they do not return `Self` by value. `async fn` in a trait (stable since Rust 1.75) is statically dispatched. A `dyn` of that trait needs an explicit boxed future. The async lesson points at the usual workaround.
+`&dyn Summary` is a fat pointer: the data address and a vtable address. The trait must be object-safe: methods are not themselves generic, and they do not return `Self` by value. Since Rust 1.75, `async fn` in a trait is statically dispatched. A `dyn` of that trait needs an explicit boxed future. The async lesson points at the usual workaround.
 
 ## Traits you will implement or bound on
 

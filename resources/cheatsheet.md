@@ -1,6 +1,6 @@
 # Cheat sheet
 
-Edition 2024. Lookup page. The lessons say why.
+Lookup page. The lessons say why. A block marked Since Rust needs that compiler. The rest is older than edition 2018.
 
 ## Bindings
 
@@ -41,7 +41,7 @@ while let Some(x) = iter.next() { let _ = x; }
 let Some(x) = maybe else { return };
 ```
 
-Edition 2024, Rust 1.88+:
+Since Rust 1.88, edition 2024:
 
 ```rust
 if let Some(user) = lookup(id) && user.active {
@@ -49,7 +49,7 @@ if let Some(user) = lookup(id) && user.active {
 }
 ```
 
-Rust 1.95+, if-let guard:
+Since Rust 1.95, if-let guard:
 
 ```rust
 match code {

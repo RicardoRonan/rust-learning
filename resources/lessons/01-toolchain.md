@@ -1,6 +1,6 @@
-# 01. Toolchain, Cargo, edition 2024
+# 01. Toolchain and Cargo
 
-Best long explanation: The Book, chapter 1. Cargo book: https://doc.rust-lang.org/cargo/ . Edition guide: https://doc.rust-lang.org/edition-guide/rust-2024/ .
+Best long explanation: The Book, chapter 1. Cargo book: https://doc.rust-lang.org/cargo/ . Edition guide: https://doc.rust-lang.org/edition-guide/ .
 
 Runnable notes: none. This lesson is commands.
 
@@ -8,9 +8,9 @@ Runnable notes: none. This lesson is commands.
 
 `rustc` compiles. `cargo` builds packages, fetches crates, runs tests. `rustfmt` formats. `clippy` lints. `rust-analyzer` is the language server.
 
-The official installer is rustup: https://rust-lang.org/tools/install . It also installs the offline books (`rustup doc`). This machine has rustc 1.95.0 and cargo 1.95.0, and `rustup` is not on `PATH`. You can learn on 1.95. When you want current stable, install rustup and run `rustup update`. Upstream stable on 2026-11-27 was 1.100.1.
+The official installer is rustup: https://rust-lang.org/tools/install . It also installs the offline books (`rustup doc`). `rustup show` prints the compiler you have. `rustup update` moves it. These lessons do not assume a version. `rustc --version` is the compiler the drills use.
 
-An edition is a dialect. This repo is edition 2024. Crates compiled with older editions link with 2024 crates. The compiler stays backwards compatible inside an edition.
+An edition is a dialect of the same language. `2015`, `2018`, `2021`, and `2024` crates link together. The compiler stays backwards compatible inside an edition. Which editions it accepts depends on how new it is: edition 2018 needs Rust 1.31, edition 2021 needs Rust 1.56, edition 2024 needs Rust 1.85. This repo's `Cargo.toml` picks one edition for the exercises. Ownership, types, and `Result` are the same concept in every edition.
 
 ## Commands
 
@@ -41,14 +41,14 @@ cargo check --bin 01_ownership
 
 Each file in `src/bin/` is its own binary crate. `src/main.rs` is the default binary. They do not share private functions. Lesson 08.
 
-## Edition 2024, the changes you will meet
+## What an edition changes
 
-Full list in the edition guide. The ones that change how you write code:
+The concept stays. The spelling of a few edges changes. Full list in the edition guide. On edition 2024, compared with 2021:
 
-- `if` and `while` can chain `let` with `&&`. Rust 1.88+, edition 2024 only. Lesson 03.
+- Since Rust 1.88, edition 2024: `if` and `while` can chain `let` with `&&`. Lesson 03.
 - `if let` scrutinee temporaries end with the `if`. Bind a value with `let` when you need it afterwards.
 - Tail-expression temporaries end sooner. If the compiler says a temporary was dropped while borrowed, give it a name.
-- `extern "C" { ... }` is written `unsafe extern "C" { ... }`.
+- Since Rust 1.85, edition 2024: `extern "C" { ... }` is written `unsafe extern "C" { ... }`.
 - `#[no_mangle]`, `#[export_name]`, and `#[link_section]` are written `#[unsafe(no_mangle)]` and the same for the others.
 - An `unsafe fn` body still needs an inner `unsafe` block around unsafe operations. The lint is `unsafe_op_in_unsafe_fn`.
 - A reference to `static mut` is a deny-by-default error. Lesson 19.
@@ -57,13 +57,13 @@ Full list in the edition guide. The ones that change how you write code:
 - `std::env::set_var` and `remove_var` are `unsafe`, because they race with other threads reading the environment.
 - `gen` is reserved.
 
-On Rust 1.100 the never type `!` is stable as a type. On 1.95 you can already write `fn quit() -> ! { panic!("bug") }`. Lesson 17.
+Since Rust 1.100 the never type `!` is a normal type, so you can write it in more positions. On an older compiler, keep it as a return type: `fn quit() -> ! { panic!("bug") }`. Lesson 17.
 
 ## Write these down
 
 - `cargo check` while editing. `cargo test` before you trust it. `cargo build --release` before you time it.
 - `cargo clippy` is part of the build, not an optional style pass. Lesson 21, item 29.
-- Edition 2024 is already set in this repo's `Cargo.toml`. New projects should set it too.
+- Set `edition` in `Cargo.toml` to the newest edition your compiler supports. A later lesson says `Since Rust` when the syntax itself is newer than that.
 
 ## Trap
 

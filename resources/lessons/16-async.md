@@ -10,7 +10,7 @@ Runnable notes: `resources/snippets/16_async_lazy.rs` shows that an `async fn` d
 
 `async fn` returns a `Future`. The future is a state machine. Calling the function builds it. Nothing runs.
 
-`.await` polls that future and yields at that point so other tasks can run. `.await` is legal inside `async fn`, `async` blocks, and (since Rust 1.85) async closures.
+`.await` polls that future and yields at that point so other tasks can run. `.await` is legal inside `async fn` and `async` blocks. Since Rust 1.85 it is also legal in async closures.
 
 ```rust
 async fn double(n: i32) -> i32 {
@@ -72,11 +72,11 @@ Most types are `Unpin`: moving them while pinned is fine. Compiler-generated fut
 
 ## Async traits
 
-`async fn` in a trait has been stable since Rust 1.75. Callers use static dispatch (`impl Trait`, generics).
+Since Rust 1.75, `async fn` in a trait is stable. Callers use static dispatch (`impl Trait`, generics).
 
 That method is not object-safe by itself, because it returns an `impl Future`. To pass the trait as `dyn`, box the future (`Pin<Box<dyn Future<Output = _> + Send>>`) or use the patterns in the Tokio docs for trait objects. The `trait-variant` crate can generate both shapes. Wait for that need.
 
-Edition 2024 puts `Future` and `IntoFuture` in the prelude. Rust 1.85 also put the `AsyncFn` traits in the prelude for every edition, and it stabilized async closures.
+Since Rust 1.85, edition 2024 puts `Future` and `IntoFuture` in the prelude. That same release put the `AsyncFn` traits in the prelude for every edition. On an older compiler, name `std::future::Future` yourself. `.await` is the same concept.
 
 ## Write these down
 

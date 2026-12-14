@@ -74,7 +74,7 @@ Those pointers are fat pointers. `Box<dyn Trait>` is how you own one.
 
 `!` is the type of an expression that never produces a value: `panic!`, `loop {}` with no `break`, `return`, `continue`. A function can be declared `fn die() -> !`.
 
-Rust 1.100 stabilized `!` as a normal type (you can write it in more positions, including trait impls). On rustc 1.95, keep it in return position. The release notes are the source: https://doc.rust-lang.org/releases.html
+Since Rust 1.100, `!` is a normal type, so you can write it in more positions, including trait impls. On an older compiler, keep it in return position: `fn die() -> !`. The concept is a value that never finishes. The release notes are the source: https://doc.rust-lang.org/releases.html
 
 `todo!()` and `unimplemented!()` have type `!`, so they stand in for any return type while you sketch.
 

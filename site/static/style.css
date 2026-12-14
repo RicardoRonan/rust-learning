@@ -1,0 +1,331 @@
+/* Tokens for this site. There is no shared design file yet. */
+:root {
+  --bg: #f4f1ea;
+  --fg: #1f1c16;
+  --muted: #5e584e;
+  --line: #d9d2c5;
+  --code: #ebe6dc;
+  --accent: #9a4a12;
+  --accent-press: #7a3910;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --text: 1.0625rem;
+  --small: 0.875rem;
+  --title: 1.75rem;
+  --radius: 2px;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: "SFMono-Regular", "Cascadia Code", "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+  --track-title: -0.02em;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: var(--text);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:visited {
+  color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.top {
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5);
+  box-sizing: border-box;
+  line-height: 1.35;
+}
+
+.mark {
+  color: var(--fg);
+  font-weight: 600;
+  letter-spacing: var(--track-title);
+  text-decoration: none;
+}
+
+.top-nav {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.top-nav a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.top-nav a:hover {
+  color: var(--accent);
+}
+
+.frame {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--space-5);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-5);
+  box-sizing: border-box;
+}
+
+.frame.single {
+  grid-template-columns: minmax(0, 40rem);
+}
+
+h1 {
+  font-size: var(--title);
+  font-weight: 600;
+  letter-spacing: var(--track-title);
+  line-height: 1.2;
+  margin: 0 0 var(--space-4);
+}
+
+.note,
+.gate {
+  color: var(--muted);
+  font-size: var(--text);
+  max-width: 40rem;
+  margin: 0 0 var(--space-4);
+}
+
+.gate {
+  color: var(--fg);
+  border-left: 2px solid var(--accent);
+  padding-left: var(--space-3);
+}
+
+.map h2,
+.lessons h2,
+.doc h2,
+.snippet h2,
+.result h2 {
+  font-weight: 600;
+  letter-spacing: var(--track-title);
+  line-height: 1.25;
+}
+
+.map h2 {
+  font-size: 1.25rem;
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.map ol {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+}
+
+.map a {
+  color: var(--fg);
+  text-underline-offset: 0.15em;
+}
+
+.lessons {
+  position: sticky;
+  top: var(--space-5);
+  align-self: start;
+  max-height: calc(100vh - var(--space-5) * 2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  line-height: 1.35;
+}
+
+.lessons h2 {
+  font-size: var(--small);
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.lessons ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lessons a {
+  color: var(--fg);
+  display: block;
+  padding: 0.15rem 0;
+  text-decoration: none;
+}
+
+.lessons a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.doc h2,
+.snippet h2,
+.result h2 {
+  font-size: 1.25rem;
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+.doc h3,
+.snippet h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.doc p,
+.doc ul,
+.doc ol {
+  max-width: 40rem;
+}
+
+.doc p {
+  margin: 0 0 var(--space-3);
+}
+
+.doc ul,
+.doc ol {
+  padding-left: 1.25rem;
+}
+
+.doc a {
+  overflow-wrap: anywhere;
+}
+
+.doc pre,
+.snippet pre,
+.result pre,
+textarea {
+  font-family: var(--mono);
+  font-size: var(--small);
+  line-height: 1.45;
+}
+
+main {
+  min-width: 0;
+}
+
+.doc pre,
+.snippet pre,
+.result pre {
+  background: var(--code);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  overflow: auto;
+  max-width: 100%;
+  white-space: pre;
+}
+
+.doc code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+.doc pre code {
+  font-size: inherit;
+}
+
+.doc table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 40rem;
+  font-size: var(--small);
+  margin: 0 0 var(--space-3);
+}
+
+.doc th,
+.doc td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 0.4rem 0.75rem 0.4rem 0;
+  vertical-align: top;
+}
+
+.doc blockquote {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+textarea {
+  width: 100%;
+  min-height: 14rem;
+  box-sizing: border-box;
+  background: var(--code);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  resize: vertical;
+}
+
+.actions {
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+button {
+  background: var(--accent);
+  color: var(--bg);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 0.45rem 0.9rem;
+  font: 600 1rem var(--serif);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-press);
+}
+
+.status {
+  font-weight: 600;
+  margin: 0 0 var(--space-3);
+}
+
+@media (max-width: 720px) {
+  .bar {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .frame {
+    grid-template-columns: 1fr;
+    padding: var(--space-4);
+  }
+
+  .lessons {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    order: 2;
+  }
+
+  main {
+    order: 1;
+  }
+}

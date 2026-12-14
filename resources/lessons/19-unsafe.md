@@ -18,7 +18,7 @@ Undefined behavior includes a dangling pointer, a use after free, an out-of-boun
 - Access or mutate a mutable `static`.
 - Read a field of a `union`.
 
-Edition 2024 adds syntax around the same idea:
+Since Rust 1.85, edition 2024 adds syntax around the same idea. The five capabilities above are older than that:
 
 - `extern` blocks are `unsafe extern`.
 - `#[unsafe(no_mangle)]`, `#[unsafe(export_name = "...")]`, `#[unsafe(link_section = "...")]`.

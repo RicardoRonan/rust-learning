@@ -1,6 +1,6 @@
 # rust-learning
 
-Hands-on Rust for someone who already programs. The crate is edition 2024.
+Hands-on Rust for someone who already programs. The lessons follow the compiler you have. This crate's `Cargo.toml` sets the edition for the exercises.
 
 ## Start
 
@@ -16,11 +16,14 @@ Lessons 01 to 12 are the language. 13 to 21 are how you write it. 22 to 24 are c
 cargo run --bin 01_ownership
 cargo check --bin 01_ownership
 resources/check-snippets.sh
+cargo run -p site
 ```
+
+`cargo run -p site` serves the lessons and a sandbox at http://127.0.0.1:3000 . The process binds to loopback. The sandbox compiles with the newest edition your `rustc` supports, inside a bubblewrap jail.
 
 `src/bin/01_ownership.rs` is the current exercise. Change only the signatures and the call sites. A solution is not in this repo.
 
-`resources/check-snippets.sh` compiles and runs the worked examples with `rustc --edition 2024`. Those examples were checked on rustc 1.95.
+`resources/check-snippets.sh` compiles and runs the worked examples with that same edition. A snippet marked `requires-rust` is skipped when your compiler is older.
 
 ## Layout
 
@@ -31,4 +34,5 @@ resources/check-snippets.sh
 | `resources/snippets/` | Short programs that compile |
 | `resources/my-notes.md` | Your notebook |
 | `src/bin/` | Course exercises |
+| `site/` | Axum site: lessons and the sandbox |
 | `AGENTS.md` | How a tutor should run the course |

@@ -71,9 +71,9 @@ Long lifetime errors are often a design that stored a borrow where an owned valu
 
 Write an explicit lifetime when the function really returns a borrow of an input and you want that to be visible. `shortest` above is that case.
 
-## Edition 2024 capture
+## Return-position `impl Trait` capture
 
-Returning `impl Trait` captures the lifetimes in scope. A function that takes `&u8` and returns an owned value behind `impl Display` still captures that borrow in edition 2024, so the caller treats the result as borrowing the input.
+Since Rust 1.85, edition 2024, returning `impl Trait` captures the lifetimes in scope. A function that takes `&u8` and returns an owned value behind `impl Display` still captures that borrow, so the caller treats the result as borrowing the input. On edition 2021 the same function does not capture that lifetime. The concept is which borrows the signature actually uses.
 
 Opt out when the return value does not borrow the inputs:
 

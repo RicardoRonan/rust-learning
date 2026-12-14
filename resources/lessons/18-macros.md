@@ -38,7 +38,7 @@ Hygiene: a `let` introduced inside the macro does not collide with a `let` at th
 
 `vec!`, `println!`, `format!`, `matches!`, `dbg!`, `todo!`, `cfg!`, `include_str!`, `concat!`, `stringify!`, `env!` are the ones you call. `dbg!(expr)` prints the file, line, and value, and returns the value.
 
-In edition 2024, `expr` also matches `const` and `_` expressions, and a macro metavariable with no fragment specifier is a hard error. Write `$x:expr`, not `$x`.
+Since Rust 1.85, edition 2024, `expr` also matches `const` and `_` expressions, and a macro metavariable with no fragment specifier is a hard error. Write `$x:expr`, not `$x`. On an older edition, still write the fragment specifier. That is the concept: say what kind of token you accept.
 
 ## Procedural macros
 

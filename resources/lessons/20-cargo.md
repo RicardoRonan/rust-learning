@@ -28,11 +28,11 @@ Set a floor when you use a language feature:
 
 ```toml
 [package]
-rust-version = "1.95"
-edition = "2024"
+rust-version = "1.85" # the oldest compiler you promise to support
+edition = "2024"      # the newest edition that compiler accepts
 ```
 
-Edition 2024 turns on Cargo's rust-version-aware resolver (resolver version 3). A dependency that declares a higher `rust-version` than yours can be resolved to an older release that still supports you. Dependencies that lie about their `rust-version` still break this. The field is worth setting anyway.
+`rust-version` is your floor, not a snapshot of one machine. Set it to the compiler your code actually needs. Since Rust 1.85, edition 2024 turns on Cargo's rust-version-aware resolver (resolver version 3). A dependency that declares a higher `rust-version` than yours can be resolved to an older release that still supports you. Dependencies that lie about their `rust-version` still break this. The field is worth setting anyway. On an older Cargo, you still set `edition` and you still avoid features your compiler rejects.
 
 ## Features
 
@@ -103,7 +103,7 @@ Install sparingly: `cargo install cargo-audit`, `cargo install cargo-deny`. `car
 
 - Library in `src/lib.rs`. Binaries are thin.
 - Commit `Cargo.lock` for this application.
-- `rust-version` plus edition 2024.
+- `rust-version` is the oldest compiler you support. `edition` is the dialect. Neither one is a concept like ownership.
 - Features add. They do not switch behavior off.
 
 ## Trap

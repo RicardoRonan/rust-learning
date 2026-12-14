@@ -2,7 +2,7 @@
 
 Read one primary source at a time. These lessons are the index and the short version. The pages below are the best explanations.
 
-Local copies of the official docs come with the toolchain: `rustup doc` (this machine does not have `rustup` on `PATH`; the same books are on doc.rust-lang.org).
+Local copies of the official docs come with the toolchain: `rustup doc`. The same books are on doc.rust-lang.org.
 
 ## Wave 1, while you do lessons 01 to 12
 

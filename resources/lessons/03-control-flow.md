@@ -66,9 +66,9 @@ let Some(n) = maybe else {
 
 `while let` loops until the pattern misses. It is the usual way to drain a channel or an iterator by hand.
 
-## Edition 2024 let chains
+## Let chains
 
-Rust 1.88 and later, edition 2024. `&&` can mix boolean tests and `let` patterns. Bindings from earlier parts are visible later.
+Since Rust 1.88, edition 2024. `&&` can mix boolean tests and `let` patterns. Bindings from earlier parts are visible later. On an older compiler, write the `let` and the boolean test as two steps. The concept is the same: a pattern bind plus a condition.
 
 ```rust
 if let Some(user) = find(id) && user.active && user.score > 0 {
@@ -78,7 +78,7 @@ if let Some(user) = find(id) && user.active && user.score > 0 {
 
 ## If-let guards
 
-Rust 1.95 and later. A `match` arm guard can be `if let`.
+Since Rust 1.95. A `match` arm guard can be `if let`. On an older compiler, match the `Option` in the arm body.
 
 ```rust
 match code {
@@ -92,7 +92,7 @@ match code {
 - `if` and `match` are expressions. Make the arms return the same type.
 - `for x in &collection` borrows. `for x in collection` consumes.
 - `let else` is how you unwrap a pattern and leave the function on a miss.
-- Let chains need edition 2024.
+- Let chains are `if let` plus `&&`. Since Rust 1.88, edition 2024. Older compilers use two statements.
 
 ## Trap
 
@@ -106,7 +106,7 @@ Extend `snippets/03_control_flow.rs` in a copy, or a scratch file:
 - A let chain that checks `Some` and a boolean field together.
 - A `match` arm with an if-let guard.
 
-Run it with `rustc --edition 2024`.
+Run it with `rustc --edition` set to the newest edition your compiler accepts (edition 2024 Since Rust 1.85). If a block says Since Rust and your compiler is older, comment that block out and run the rest.
 
 ## Sources
 

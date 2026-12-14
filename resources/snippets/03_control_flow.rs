@@ -1,3 +1,4 @@
+// requires-rust: 1.95
 struct User {
     active: bool,
     score: i32,

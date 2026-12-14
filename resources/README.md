@@ -2,7 +2,7 @@
 
 Condensed lessons for someone who already programs. The long explanations stay in the books. This folder is the layer you turn into your own notes.
 
-This crate uses edition 2024. The compiler here is rustc 1.95.0. Upstream stable on 2026-11-27 was 1.100.1. Anything that needs a newer compiler is marked.
+The lessons are the language, not a compiler snapshot. `rustc --version` is the compiler you have. A line that starts with `Since Rust 1.x` is syntax that compiler will reject if it is older. The concept around that line still holds. This repo's `Cargo.toml` sets an edition for the exercises. Edition 2024 needs Rust 1.85 or later.
 
 These notes are original. The books and courses are linked from `00-source-map.md`. Read those for the full argument.
 
@@ -47,9 +47,9 @@ resources/check-snippets.sh
 
 | | Topic | Best long source |
 | --- | --- | --- |
-| 01 | Toolchain, Cargo, edition 2024 | The Book ch. 1, Cargo book, edition guide |
+| 01 | Toolchain and Cargo | The Book ch. 1, Cargo book, edition guide |
 | 02 | Types and values | The Book ch. 3, Comprehensive Rust day 1 |
-| 03 | Control flow | The Book ch. 3 and ch. 6, Rust 1.88 let chains, Rust 1.95 if-let guards |
+| 03 | Control flow | The Book ch. 3 and ch. 6. Let chains and if-let guards are marked Since Rust |
 | 04 | Ownership | The Book ch. 4 |
 | 05 | Borrows, slices, strings | The Book ch. 4 |
 | 06 | Structs, enums, match | The Book ch. 5 and ch. 6 |
