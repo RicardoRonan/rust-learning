@@ -21,4 +21,5 @@ This repo is a hands-on Rust course. The learner is an experienced developer who
 
 ## Progress
 - Main language: _unknown, ask_
-- Current: Lesson 1, Ownership. Exercise `src/bin/01_ownership.rs` has been given but not solved yet.
+- Resource pack: `resources/README.md`. Lessons 01 to 24, source map, and runnable snippets. Write your own notes in `resources/my-notes.md`.
+- Current: Lesson 1, Ownership. Exercise `src/bin/01_ownership.rs` has been given but not solved yet. Companion notes: `resources/lessons/04-ownership.md` and `resources/lessons/05-borrowing-slices-strings.md`.
